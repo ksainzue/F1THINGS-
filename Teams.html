@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F1 THINGS!</title>
+
+    <style>
+      :root {
+        --f1-red: #d50000;
+        --f1-text-light: #ffffff;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+      }
+
+      .navbar {
+        background-color: var(--f1-red);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .navbar-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+        gap: 2.5rem;
+        padding: 1rem;
+      }
+
+      .logo {
+        font-size: 2.25rem;
+        font-weight: 900;
+        letter-spacing: -0.025em;
+        color: var(--f1-text-light);
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-links a {
+        color: var(--f1-text-light);
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.375rem;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: background-color 0.2s;
+      }
+
+      .nav-links a:hover {
+        background-color: #c40000;
+      }
+
+      .container {
+        max-width: 80%;
+        margin: 90px auto 50px auto;
+        padding: 0 10px;
+      }
+
+      .section-title {
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: #1a1a1a;
+        border-bottom: 3px solid #e10600;
+        padding-bottom: 5px;
+        margin-bottom: 50px;
+        display: inline-block;
+      }
+
+      .teams-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+      }
+
+      /* 2. DESAIN CARD TIAP TIM */
+      .team-card {
+        width: 100%;
+        height: 300px;
+        padding: 40px 50px;
+        border-radius: 25px;
+        position: relative;
+        overflow: hidden;
+        color: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        display: flex;
+        justify-content: space-between;
+        align-items: stretch;
+        transition: transform 0.3s ease;
+      }
+
+      .team-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      }
+
+      /* WARNA SOLID */
+      .ferrari {
+        background-color: #e10600;
+      }
+      .redbull {
+        background-color: #050089;
+      }
+      .mercedes {
+        background-color: #00d2be;
+        color: #1a1a1a;
+      }
+      .mclaren {
+        background-color: #ff8000;
+      }
+      .astonmartin {
+        background-color: #006f62;
+      }
+      .alpine {
+        background-color: #ff00c8;
+      }
+      .rb {
+        background-color: #4c7fff;
+      }
+      .williams {
+        background-color: #005a9c;
+      }
+      .haas {
+        background-color: #b6babd;
+        color: #1a1a1a;
+      }
+      .sauber {
+        background-color: #00ff7f;
+        color: #1a1a1a;
+      }
+
+      .team-logo-bg {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        width: 40%;
+        height: 120%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        opacity: 0.05;
+        filter: grayscale(100%);
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .mercedes .faded-logo,
+      .sauber .faded-logo,
+      .haas .faded-logo {
+        filter: brightness(0) invert(0);
+        opacity: 0.1;
+      }
+
+      .card-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        width: 100%;
+        height: 100%;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* --- BAGIAN KIRI: INFO --- */
+      .info-left {
+        flex-basis: 30%;
+      }
+
+      .team-name {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        text-transform: uppercase;
+      }
+
+      .haas .team-name,
+      .mercedes .team-name,
+      .sauber .team-name {
+        color: #1a1a1a;
+      }
+
+      .flag-icon {
+        width: 30px;
+        height: 20px;
+        margin-left: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        object-fit: cover;
+        border-radius: 3px;
+      }
+
+      .haas .flag-icon,
+      .mercedes .flag-icon,
+      .sauber .flag-icon {
+        border: 1px solid rgba(0, 0, 0, 0.4);
+      }
+
+      .detail-group p {
+        font-size: 0.85rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .haas .detail-group p,
+      .mercedes .detail-group p,
+      .sauber .detail-group p {
+        color: rgba(0, 0, 0, 0.7);
+      }
+
+      .world-titles {
+        margin-top: 8px;
+        font-weight: 700 !important;
+        font-size: 1rem !important;
+        color: #fff !important;
+      }
+
+      .haas .world-titles,
+      .mercedes .world-titles,
+      .sauber .world-titles {
+        color: #000000 !important;
+      }
+
+      /* --- BAGIAN TENGAH: LOGO --- */
+      .center-section {
+        flex-basis: 30%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .center-logo {
+        max-width: 180px;
+        max-height: 140px;
+        object-fit: contain;
+      }
+
+      /* --- BAGIAN KANAN: IL --- */
+      .car-right {
+        flex-basis: 40%;
+        position: relative;
+        height: 100%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-end;
+      }
+
+      .car-img {
+        width: 140%;
+        max-width: 500px;
+        object-fit: contain;
+        transform: translateX(20px) translateY(10px);
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+      }
+
+      @media (max-width: 900px) {
+        .team-card {
+          height: auto;
+          flex-direction: column;
+          padding: 30px;
+        }
+        .card-content {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 30px;
+        }
+        .info-left {
+          width: 100%;
+        }
+
+        .center-section {
+          width: 100%;
+          justify-content: flex-start;
+          margin-bottom: 10px;
+        }
+        .center-logo {
+          max-width: 120px;
+        }
+
+        .car-right {
+          width: 100%;
+          justify-content: center;
+          align-items: flex-end;
+          height: 200px;
+        }
+        .car-img {
+          width: 100%;
+          transform: none;
+        }
+      }
+
+      .footer {
+        background-color: #15151e;
+        color: rgba(255, 255, 255, 0.8); /* white/80 */
+        padding: 1.5rem 0;
+        margin-top: 3rem; /* mt-12 */
+        font-size: 0.875rem; /* text-sm */
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="navbar-content">
+          <div class="logo">F1 THINGS!</div>
+          <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="Driver.html">Driver</a>
+            <a href="Teams.html">Teams</a>
+
+            <a href="schedule.html">Schedule</a>
+            <a href="Feedback.html">Feedback</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h1 class="section-title" id="teams">Teams</h1>
+
+      <div class="teams-grid">
+        <!-- 1. SCUDERIA FERRARI -->
+        <div class="team-card ferrari">
+          <div class="team-logo-bg">
+            <img src="ferrari_logo.png" alt="BG Logo" class="faded-logo" />
+          </div>
+          <div class="card-content">
+            <div class="info-left">
+              <h2 class="team-name">
+                SCUDERIA FERRARI
+                <img src="ita.png" alt="Flag" class="flag-icon" />
+              </h2>
+              <div class="detail-group">
+                <p><strong>Home Base:</strong> Maranello, Italy</p>
+                <p><strong>Team Principal:</strong> Fred Vasseur</p>
+                <p><strong>Drivers:</strong> Leclerc / Hamilton</p>
+                <p class="world-titles"><strong>World Titles:</strong> 16</p>
+              </div>
+            </div>
+
+            <!-- TENGAH: LOGO -->
+            <div class="center-section">
+              <img
+                src="ferrari_logo.png"
+                alt="Ferrari Logo"
+                class="center-logo"
+              />
+            </div>
+
+            <!-- KANAN: MOBIL -->
+            <div class="car-right">
+              <img src="ferrari-1.png" alt="Ferrari Car" class="car-img" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. RED BULL RACING -->
+        <div class="team-card redbull">
+          <div class="team-logo-bg">
+            <img
+              src="f1_2021_redbull_logo.png"
+              alt="BG Logo"
+              class="faded-logo"
+            />
+          </div>
+          <div class="card-content">
+            <div class="info-left">
+              <h2 class="team-name">
+                RED BULL RACING
+                <img src="aut.png" alt="Flag" class="flag-icon" />
+              </h2>
+              <div class="detail-group">
+                <p><strong>Home Base:</strong> Milton Keynes, UK</p>
+                <p><strong>Team Principal:</strong> Christian Horner</p>
+                <p><strong>Drivers:</strong> Verstappen / Tsunoda</p>
+                <p class="world-titles"><strong>World Titles:</strong> 6</p>
+              </div>
+            </div>
+
+            <div class="center-section">
+              <img
+                src="f1_2021_redbull_logo.png"
+                alt="Red Bull Logo"
+                class="center-logo"
+              />
+            </div>
+
+            <div class="car-right">
+              <img
+                src="red-bull-racing.png"
+                alt="Red Bull Car"
+                class="car-img"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. MERCEDES (Light Card) -->
+        <div class="team-card mercedes">
+          <div class="team-logo-bg">
+            <img
+              src="f1_2021_mercedes_logo.png"
+              alt="BG Logo"
+              class="faded-logo"
+            />
+          </div>
+          <div class="card-content">
+            <div class="info-left">
+              <h2 class="team-name">
+                MERCEDES-AMG
+                <img src="gbr.png" alt="Flag" class="flag-icon" />
+              </h2>
+              <div class="detail-group">
+                <p><strong>Home Base:</strong> Brackley, UK</p>
+                <p><strong>Team Principal:</strong> Toto Wolff</p>
+                <p><strong>Drivers:</strong> Russell / Antonelli</p>
+                <p class="world-titles"><strong>World Titles:</strong> 8</p>
+              </div>
+            </div>
+
+            <div class="center-section">
+              <!-- Gunakan text=black agar terlihat di background terang -->
+              <img
+                src="f1_2021_mercedes_logo.png"
+                alt="Mercedes Logo"
+                class="center-logo"
+              />
+            </div>
+
+            <div class="car-right">
+              <img src="mercedes-1.png" alt="Mercedes Car" class="car-img" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. MCLAREN -->
+        <div class="team-card mclaren">
+          <div class="team-logo-bg">
+            <img
+              src="f1_2021_mclaren_logo.png"
+              alt="BG Logo"
+              class="faded-logo"
+            />
+          </div>
+          <div class="card-content">
+            <div class="info-left">
+              <h2 class="team-name">
+                MCLAREN F1
+                <img src="gbr.png" alt="Flag" class="flag-icon" />
+              </h2>
+              <div class="detail-group">
+                <p><strong>Home Base:</strong> Woking, UK</p>
+                <p><strong>Team Principal:</strong> Andrea Stella</p>
+                <p><strong>Drivers:</strong> Norris / Piastri</p>
+                <p class="world-titles"><strong>World Titles:</strong> 8</p>
+              </div>
+            </div>
+
+            <div class="center-section">
+              <img
+                src="f1_2021_mclaren_logo.png"
+                alt="McLaren Logo"
+                class="center-logo"
+              />
+            </div>
+
+            <div class="car-right">
+              <img src="mclaren-1.png" alt="McLaren Car" class="car-img" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. ASTON MARTIN -->
+        <div class="team-card astonmartin">
+          <div class="team-logo-bg">
+            <img
+              src="f1_2021_astonmartin_logo.png"
+              alt="BG Logo"
+              class="faded-logo"
+            />
+          </div>
+          <div class="card-content">
+            <div class="info-left">
+              <h2 class="team-name">
+                ASTON MARTIN
+                <img src="gbr.png" alt="Flag" class="flag-icon" />
+              </h2>
+              <div class="detail-group">
+                <p><strong>Home Base:</strong> Silverstone, UK</p>
+                <p><strong>Team Principal:</strong> Mike Krack</p>
+                <p><strong>Drivers:</strong> Alonso / Stroll</p>
+                <p class="world-titles"><strong>World Titles:</strong> 0</p>
+              </div>
+            </div>
+
+            <div class="center-section">
+              <img
+                src="f1_2021_astonmartin_logo.png"
+                alt="Aston Logo"
+                class="center-logo"
+              />
+            </div>
+
+            <div class="car-right">
+              <img src="aston-martin.png" alt="Aston Car" class="car-img" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. ALPINE -->
+        <div class="team-card alpine">
+          <div class="team-logo-bg">
+            <img
+              src="f1_2021_alpine_logo.png"
+              alt="BG Logo"
+              class="faded-logo"
+            />
+          </div>
+          <div class="card-content">
+            <div class="info-left">
+              <h2 class="team-name">
+                BWT ALPINE
+                <img src="fra.png" alt="Flag" class="flag-icon" />
+              </h2>
+              <div class="detail-group">
+                <p><strong>Home Base:</strong> Enstone, UK</p>
+                <p><strong>Team Principal:</strong> Philippe Krief</p>
+                <p><strong>Drivers:</strong> Gasly / Doohan</p>
+                <p class="world-titles"><strong>World Titles:</strong> 0</p>
+              </div>
+            </div>
+
+            <div class="center-section">
+              <img
+                src="f1_2021_alpine_logo.png"
+                alt="Alpine Logo"
+                class="center-logo"
+              />
+            </div>
+
+            <div class="car-right">
+              <img src="alpine-1.png" alt="Alpine Car" class="car-img" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. RB (VCARB) -->
+        <div class="team-card rb">
+          <div class="team-logo-bg">
+            <img
+              src="f1_2022_vcarb_logo.png"
+              alt="BG Logo"
+              class="faded-logo"
+            />
+          </div>
+          <div class="card-content">
+            <div class="info-left">
+              <h2 class="team-name">
+                VISA CASH APP RB
+                <img src="ita.png" alt="Flag" class="flag-icon" />
+              </h2>
+              <div class="detail-group">
+                <p><strong>Home Base:</strong> Faenza, Italy</p>
+                <p><strong>Team Principal:</strong> Laurent Mekies</p>
+                <p><strong>Drivers:</strong> Ricciardo / Lawson</p>
+                <p class="world-titles"><strong>World Titles:</strong> 0</p>
+              </div>
+            </div>
+
+            <div class="center-section">
+              <img
+                src="f1_2022_vcarb_logo.png"
+                alt="VCARB Logo"
+                class="center-logo"
+              />
+            </div>
+
+            <div class="car-right">
+              <img src="racing-bulls.png" alt="VCARB Car" class="car-img" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. WILLIAMS -->
+        <div class="team-card williams">
+          <div class="team-logo-bg">
+            <img
+              src="f1_2021_williams_logo.png"
+              alt="BG Logo"
+              class="faded-logo"
+            />
+          </div>
+          <div class="card-content">
+            <div class="info-left">
+              <h2 class="team-name">
+                WILLIAMS RACING
+                <img src="gbr.png" alt="Flag" class="flag-icon" />
+              </h2>
+              <div class="detail-group">
+                <p><strong>Home Base:</strong> Grove, UK</p>
+                <p><strong>Team Principal:</strong> James Vowles</p>
+                <p><strong>Drivers:</strong> Albon / Sainz</p>
+                <p class="world-titles"><strong>World Titles:</strong> 9</p>
+              </div>
+            </div>
+
+            <div class="center-section">
+              <img
+                src="f1_2021_williams_logo.png"
+                alt="Williams Logo"
+                class="center-logo"
+              />
+            </div>
+
+            <div class="car-right">
+              <img src="williams-1.png" alt="Williams Car" class="car-img" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. HAAS (Light Card) -->
+        <div class="team-card haas">
+          <div class="team-logo-bg">
+            <img src="f1_2021_haas_logo.png" alt="BG Logo" class="faded-logo" />
+          </div>
+          <div class="card-content">
+            <div class="info-left">
+              <h2 class="team-name">
+                HAAS F1 TEAM
+                <img src="usa.png" alt="Flag" class="flag-icon" />
+              </h2>
+              <div class="detail-group">
+                <p><strong>Home Base:</strong> Kannapolis, USA</p>
+                <p><strong>Team Principal:</strong> Ayao Komatsu</p>
+                <p><strong>Drivers:</strong> Hulkenberg / Bearman</p>
+                <p class="world-titles"><strong>World Titles:</strong> 0</p>
+              </div>
+            </div>
+
+            <div class="center-section">
+              <img
+                src="f1_2021_haas_logo.png"
+                alt="Haas Logo"
+                class="center-logo"
+              />
+            </div>
+
+            <div class="car-right">
+              <img src="haas-1.png" alt="Haas Car" class="car-img" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. SAUBER (Light Card) -->
+        <div class="team-card sauber">
+          <div class="team-logo-bg">
+            <img src="logosauber.png" alt="BG Logo" class="faded-logo" />
+          </div>
+          <div class="card-content">
+            <div class="info-left">
+              <h2 class="team-name">
+                KICK SAUBER
+                <img src="che.png" alt="Flag" class="flag-icon" />
+              </h2>
+              <div class="detail-group">
+                <p><strong>Home Base:</strong> Hinwil, Switzerland</p>
+                <p><strong>Team Principal:</strong> Alessandro Bravi</p>
+                <p><strong>Drivers:</strong> Bottas / Zhou</p>
+                <p class="world-titles"><strong>World Titles:</strong> 0</p>
+              </div>
+            </div>
+
+            <div class="center-section">
+              <img src="logosauber.png" alt="Sauber Logo" class="center-logo" />
+            </div>
+
+            <div class="car-right">
+              <img src="kick-sauber.png" alt="Sauber Car" class="car-img" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>&copy; 2025 F1 THINGS! | All rights reserved.</div>
+    </footer>
+  </body>
+</html>

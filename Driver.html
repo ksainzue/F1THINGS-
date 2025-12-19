@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F1 THINGS!</title>
+
+    <style>
+      :root {
+        --f1-red: #d50000;
+        --f1-text-light: #ffffff;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f0f0f0;
+        margin: 0;
+      }
+
+      .text-on-dark-bg {
+        color: white;
+      }
+      .text-on-light-bg {
+        color: #1a1a1a;
+      }
+
+      .navbar {
+        background-color: var(--f1-red);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .navbar-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+        gap: 2.5rem;
+        padding: 1rem;
+      }
+
+      .navbar-title {
+        font-size: 1.875rem;
+        font-weight: 900;
+        color: white;
+        letter-spacing: 0.1em;
+      }
+
+      .navbar-menu {
+        display: flex;
+        gap: 1.5rem;
+      }
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-links a {
+        color: var(--f1-text-light);
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.375rem;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: background-color 0.2s;
+      }
+
+      .nav-links a:hover {
+        background-color: #c40000;
+      }
+
+      .logo {
+        font-size: 2.25rem;
+        font-weight: 900;
+        letter-spacing: -0.025em;
+        color: var(--f1-text-light);
+      }
+      .navbar-link:hover {
+        color: #d1d5db;
+      }
+
+      .main-content {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 2.5rem 1rem;
+      }
+
+      .section-title-style {
+        position: relative;
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #000;
+        margin-bottom: 2rem;
+      }
+
+      .section-title-style::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 120fpx;
+        height: 4px;
+        background: red;
+        border-radius: 4px;
+      }
+
+      .driver-grid {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 2rem;
+      }
+
+      .driver-card {
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        border-radius: 1.5rem;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 300ms ease-in-out, box-shadow 300ms ease-in-out;
+      }
+      .driver-card:hover {
+        transform: scale(1.01);
+        box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .card-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        position: relative;
+        z-index: 10;
+      }
+
+      .info-left {
+        width: 66.666667%;
+        padding-right: 1rem;
+      }
+
+      .driver-name {
+        font-size: 1.875rem;
+        font-weight: 900;
+        margin-bottom: 0.25rem;
+        display: flex;
+        align-items: center;
+      }
+
+      .team-name {
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+      }
+
+      .details {
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.5;
+        margin-top: 0.5rem;
+      }
+
+      .flag-icon {
+        height: 1.25rem;
+        width: 1.5rem;
+        object-fit: cover;
+        border-radius: 0.125rem;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      .logo-icon {
+        height: 1.5rem;
+        width: 1.5rem;
+        object-fit: contain;
+        margin-left: 0.5rem;
+      }
+
+      .nationality-line {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .car-number {
+        font-size: 3rem;
+        line-height: 1;
+        font-weight: 900;
+        color: white;
+
+        position: absolute;
+        top: 10px;
+        right: 20px;
+      }
+
+      .driver-photo-container {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 45%;
+        height: 100%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-end;
+      }
+
+      .driver-photo {
+        height: 90%;
+        object-fit: cover;
+        transform: translateX(1rem);
+      }
+
+      .bg-ferrari {
+        background-color: #c00000;
+      }
+      .bg-redbull {
+        background-color: #050089;
+      }
+      .bg-mercedes {
+        background-color: #00d2be;
+      }
+      .bg-mclaren {
+        background-color: #ff8700;
+      }
+      .bg-astonmartin {
+        background-color: #006f62;
+      }
+      .bg-alpine {
+        background-color: #ff00c8;
+      }
+      .bg-haas {
+        background-color: #b6babd;
+      }
+      .bg-vcarb {
+        background-color: #4c7fff;
+      }
+      .bg-williams {
+        background-color: #0095ff;
+      }
+      .bg-sauber {
+        background-color: #52e41c;
+      }
+
+      .footer {
+        background-color: #15151e;
+        color: rgba(255, 251, 251, 0.8);
+        padding: 1.5rem 0;
+        margin-top: 3rem;
+        font-size: 0.875rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="navbar-content">
+          <div class="logo">F1 THINGS!</div>
+          <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">Driver</a>
+            <a href="Teams.html">Teams</a>
+
+            <a href="schedule.html">Schedule</a>
+            <a href="">Feedback</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <h1 class="section-title-style">Driver</h1>
+
+      <div id="driver-grid" class="driver-grid"></div>
+    </main>
+
+    <script type="text/javascript">
+      const DRIVERS_2025 = [
+        {
+          name: "Max Verstappen",
+          team: "Red Bull Racing",
+          carNumber: 1,
+          flag: "nld.png",
+          nationality: "Dutch",
+          dob: "30/09/1997",
+          debut: "2015, Australia",
+          titles: 3,
+          teamClass: "bg-redbull",
+          teamLogo: "f1_2021_redbull_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "maxver01.png",
+        },
+        {
+          name: "Yuki Tsunoda",
+          team: "Red Bull Racing",
+          carNumber: 11,
+          flag: "jpn.png",
+          nationality: "Japanese",
+          dob: "11/05/2000",
+          debut: "2021, Bahrain",
+          titles: 0,
+          teamClass: "bg-redbull",
+          teamLogo: "f1_2021_redbull_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "yuki.png",
+        },
+        {
+          name: "Lando Norris",
+          team: "McLaren",
+          carNumber: 4,
+          flag: "gbr.png",
+          nationality: "British",
+          dob: "13/11/1999",
+          debut: "2019, Australia",
+          titles: 0,
+          teamClass: "bg-mclaren",
+          teamLogo: "f1_2021_mclaren_logo.png",
+          textColor: "text-on-light-bg",
+          photoUrl: "lando.png",
+        },
+        {
+          name: "Oscar Piastri",
+          team: "McLaren",
+          carNumber: 81,
+          flag: "aus.png",
+          nationality: "Australian",
+          dob: "06/04/2001",
+          debut: "2023, Bahrain",
+          titles: 0,
+          teamClass: "bg-mclaren",
+          teamLogo: "f1_2021_mclaren_logo.png",
+          textColor: "text-on-light-bg",
+          photoUrl: "oscar.png",
+        },
+        {
+          name: "George Russell",
+          team: "Mercedes-AMG",
+          carNumber: 63,
+          flag: "gbr.png",
+          nationality: "British",
+          dob: "15/02/1998",
+          debut: "2019, Australia",
+          titles: 0,
+          teamClass: "bg-mercedes",
+          teamLogo: "f1_2021_mercedes_logo.png",
+          textColor: "text-on-light-bg",
+          photoUrl: "george.png",
+        },
+        {
+          name: "Kimi Antonelli",
+          team: "Mercedes-AMG",
+          carNumber: 12,
+          flag: "ita.png",
+          nationality: "Italian",
+          dob: "25/08/2006",
+          debut: "2025, Bahrain",
+          titles: 0,
+          teamClass: "bg-mercedes",
+          teamLogo: "f1_2021_mercedes_logo.png",
+          textColor: "text-on-light-bg",
+          photoUrl: "kimi2.png",
+        },
+        {
+          name: "Charles Leclerc",
+          team: "Scuderia Ferrari",
+          carNumber: 16,
+          flag: "mco.png",
+          nationality: "Monégasque",
+          dob: "16/10/1997",
+          debut: "2018, Australia",
+          titles: 0,
+          teamClass: "bg-ferrari",
+          teamLogo: "ferrari_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "charles.png",
+        },
+        {
+          name: "Lewis Hamilton",
+          team: "Scuderia Ferrari",
+          carNumber: 44,
+          flag: "gbr.png",
+          nationality: "British",
+          dob: "07/01/1985",
+          debut: "2007, Australia",
+          titles: 7,
+          teamClass: "bg-ferrari",
+          teamLogo: "ferrari_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "lewsi.png",
+        },
+        {
+          name: "Fernando Alonso",
+          team: "Aston Martin",
+          carNumber: 14,
+          flag: "esp.png",
+          nationality: "Spanish",
+          dob: "29/07/1981",
+          debut: "2001, Australia",
+          titles: 2,
+          teamClass: "bg-astonmartin",
+          teamLogo: "f1_2021_astonmartin_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "fernando.png",
+        },
+        {
+          name: "Lance Stroll",
+          team: "Aston Martin",
+          carNumber: 18,
+          flag: "can.png",
+          nationality: "Canadian",
+          dob: "29/10/1998",
+          debut: "2017, Australia",
+          titles: 0,
+          teamClass: "bg-astonmartin",
+          teamLogo: "f1_2021_astonmartin_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "lance.png",
+        },
+
+        {
+          name: "Esteban Ocon",
+          team: "Haas F1 Team",
+          carNumber: 31,
+          flag: "fra.png",
+          nationality: "French",
+          dob: "17/09/1996",
+          debut: "2016, Belgium",
+          titles: 0,
+          teamClass: "bg-haas",
+          teamLogo: "f1_2021_haas_logo.png",
+          textColor: "text-on-light-bg",
+          photoUrl: "ocon.png",
+        },
+        {
+          name: "Oliver Bearman",
+          team: "Haas F1 Team",
+          carNumber: 3,
+          flag: "gbr.png",
+          nationality: "British",
+          dob: "08/05/2005",
+          debut: "2024, Saudi Arabia",
+          titles: 0,
+          teamClass: "bg-haas",
+          teamLogo: "f1_2021_haas_logo.png",
+          textColor: "text-on-light-bg",
+          photoUrl: "ollie.png",
+        },
+        {
+          name: "Liam Lawson",
+          team: "VCARB",
+          carNumber: 22,
+          flag: "nzl.png",
+          nationality: "New Zealander",
+          dob: "11/02/2002",
+          debut: "2023, Netherlands",
+          titles: 0,
+          teamClass: "bg-vcarb",
+          teamLogo: "f1_2022_vcarb_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "liam.png",
+        },
+        {
+          name: "Isack Hadjar",
+          team: "VCARB",
+          carNumber: 20,
+          flag: "fra.png",
+          nationality: "French",
+          dob: "28/09/2004",
+          debut: "2025, Bahrain",
+          titles: 0,
+          teamClass: "bg-vcarb",
+          teamLogo: "f1_2022_vcarb_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "isack.png",
+        },
+        {
+          name: "Pierre Gasly",
+          team: "Alpine",
+          carNumber: 10,
+          flag: "fra.png",
+          nationality: "French",
+          dob: "07/02/1996",
+          debut: "2017, Malaysia",
+          titles: 0,
+          teamClass: "bg-alpine",
+          teamLogo: "f1_2021_alpine_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "pierre.png",
+        },
+        {
+          name: "Franco Colapinto",
+          team: "Alpine",
+          carNumber: 7,
+          flag: "arg.png",
+          nationality: "Argentine",
+          dob: "27/05/2003",
+          debut: "2024, Italy",
+          titles: 0,
+          teamClass: "bg-alpine",
+          teamLogo: "f1_2021_alpine_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "colapinto.png",
+        },
+        {
+          name: "Alexander Albon",
+          team: "Williams",
+          carNumber: 23,
+          flag: "tha.png",
+          nationality: "Thai",
+          dob: "23/03/1996",
+          debut: "2019, Australia",
+          titles: 0,
+          teamClass: "bg-williams",
+          teamLogo: "f1_2021_williams_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "albon2.png",
+        },
+        {
+          name: "Carlos Sainz Jr.",
+          team: "Williams",
+          carNumber: 55,
+          flag: "esp.png",
+          nationality: "Spanish",
+          dob: "01/09/1994",
+          debut: "2015, Australia",
+          titles: 0,
+          teamClass: "bg-williams",
+          teamLogo: "f1_2021_williams_logo.png",
+          textColor: "text-on-dark-bg",
+          photoUrl: "carlos.png",
+        },
+        {
+          name: "Nico Hülkenberg",
+          team: "Kick Sauber",
+          carNumber: 27,
+          flag: "deu.png",
+          nationality: "German",
+          dob: "19/08/1987",
+          debut: "2010, Bahrain",
+          titles: 0,
+          teamClass: "bg-sauber",
+          teamLogo: "logosauber.png",
+          textColor: "text-on-light-bg",
+          photoUrl: "nico.png",
+        },
+        {
+          name: "Gabriel Bortoleto",
+          team: "Kick Sauber",
+          carNumber: 5,
+          flag: "bra.png",
+          nationality: "Brazilian",
+          dob: "14/10/2003",
+          debut: "2025, Bahrain",
+          titles: 0,
+          teamClass: "bg-sauber",
+          teamLogo: "logosauber.png",
+          textColor: "text-on-light-bg",
+          photoUrl: "gabby.png",
+        },
+      ];
+
+      function createDriverCard(driver) {
+        const flagOnError = `this.src='https://placehold.co/20x20/aaaaaa/ffffff?text=${driver.nationality.substring(
+          0,
+          1
+        )}'; this.style.borderRadius='4px'; this.style.border='none';`;
+        const logoOnError = `this.src='https://placehold.co/24x24/aaaaaa/ffffff?text=${driver.team.substring(
+          0,
+          1
+        )}';`;
+        const photoOnError = `this.src='https://placehold.co/150x250/cccccc/333333?text=FOTO+DRIVER'; this.style.opacity='1';`;
+
+        let logoContent = `
+            <img src="${driver.teamLogo}" 
+                 alt="${driver.team} Logo" 
+                 class="logo-icon" 
+                 title="${driver.team}"
+                 onerror="${logoOnError}" />
+        `;
+
+        let flagImage = `
+             <img src="${driver.flag}" 
+                 alt="${driver.nationality} Flag" 
+                 class="flag-icon" 
+                 title="${driver.nationality}"
+                 onerror="${flagOnError}" />
+        `;
+
+        return `
+                <!-- Card Driver: ${driver.name} (${driver.team}) -->
+                <div class="${driver.teamClass} ${driver.textColor} driver-card">
+                    <div class="card-content">
+                        <!-- Informasi Kiri -->
+                        <div class="info-left">
+                            <h2 class="driver-name">
+                                ${driver.name} <!-- Nama driver saja -->
+                            </h2>
+                            
+                            <!-- Nama Tim & Logo -->
+                            <p class="team-name ${driver.textColor}">
+                                ${driver.team} ${logoContent}
+                            </p>
+
+                            <!-- Detail Informasi -->
+                            <div class="details">
+                                <p><strong>Date of Birth:</strong> ${driver.dob}</p>
+                                <!-- Bendera dipindahkan ke sini, di samping teks Nationality -->
+                                <p class="nationality-line">
+                                    <strong>Nationality:</strong> 
+                                    <span>${driver.nationality}</span>
+                                    ${flagImage}
+                                </p>
+                                <p><strong>F1 Debut:</strong> ${driver.debut}</p>
+                                <p><strong>World Titles:</strong> ${driver.titles}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Visual Kanan (Car Number) -->
+                        <div class="car-number">
+                            ${driver.carNumber}
+                        </div>
+                    </div>
+
+                    <!-- Foto Pembalap (Absolute Positioning di Kanan Bawah) -->
+                    <div class="driver-photo-container">
+                        <img src="${driver.photoUrl}" 
+                             alt="Foto ${driver.name}" 
+                             class="driver-photo"
+                             onerror="${photoOnError}">
+                    </div>
+                </div>
+            `;
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const gridContainer = document.getElementById("driver-grid");
+        if (gridContainer) {
+          gridContainer.innerHTML = DRIVERS_2025.map(createDriverCard).join("");
+        }
+      });
+    </script>
+    <!-- Footer -->
+    <footer class="footer">
+      <div>&copy; 2025 F1 THINGS! | All rights reserved.</div>
+    </footer>
+  </body>
+</html>

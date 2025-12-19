@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masukan dan Saran Web F1</title>
+
+    <style>
+      :root {
+        --f1-red: #e10600; /* Merah F1 */
+        --f1-dark: #15151e; /* Abu-abu Gelap */
+        --f1-light: #f8f8f8; /* Putih/Terang */
+        --font-main: "Inter", sans-serif;
+      }
+
+      /* RESET DASAR */
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-main);
+        background: #f0f0f0; /* Latar belakang abu-abu muda agar card menonjol */
+        color: var(--f1-dark);
+        min-height: 100vh;
+      }
+
+      /* ================= NAVBAR (Full Width Background, Full Width Content) ================= */
+      .navbar {
+        width: 100%;
+        background: var(--f1-red);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .navbar-content {
+        /* Properti ini dihapus: max-width: 1200px; dan margin: 0 auto; */
+        width: 100%; /* Memastikan mengambil 100% lebar parent */
+        padding: 1rem 1.5rem; /* Padding horizontal yang berfungsi sebagai jarak tepi */
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 2.25rem;
+        font-weight: 900;
+        color: var(--f1-light);
+        letter-spacing: -1px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 0.75rem;
+      }
+
+      .nav-links a {
+        color: var(--f1-light);
+        text-decoration: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: background 0.2s;
+      }
+
+      .nav-links a:hover {
+        background: #c40000;
+      }
+
+      /* ================= MAIN CONTENT (Card) ================= */
+      main {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start; /* Konten di atas */
+        padding-top: 50px; /* Jarak dari navbar */
+        padding-bottom: 50px;
+        flex-grow: 1;
+      }
+
+      .feedback-container {
+        width: 100%;
+        max-width: 550px; /* Lebar card yang lebih ringkas */
+        margin: 0 1.5rem; /* Margin samping untuk responsif */
+
+        /* Gaya Card */
+        background: var(--f1-dark);
+        color: var(--f1-light);
+        border: 2px solid var(--f1-red);
+        border-radius: 16px; /* Sudut lebih melengkung */
+        padding: 40px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 5px;
+      }
+
+      h1 span {
+        color: var(--f1-red);
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #aaa;
+        margin-bottom: 30px;
+        font-size: 0.95em;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1em;
+        font-weight: 600;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #444;
+        background: var(--f1-light);
+        color: var(--f1-dark);
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: var(--f1-red);
+        box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.3);
+        outline: none;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 14px;
+        background: var(--f1-red);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+        box-shadow: 0 4px 15px rgba(225, 6, 0, 0.4);
+      }
+
+      .submit-btn:hover {
+        background: #c70500;
+        transform: translateY(-1px);
+      }
+
+      .submit-btn:active {
+        transform: translateY(0);
+      }
+
+      #notification-box {
+        display: none;
+        margin-top: 20px;
+        padding: 15px;
+        background: #e6f7e6;
+        border-left: 5px solid #4caf50;
+        color: #38761d;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      #notification-box.show {
+        display: block;
+      }
+
+      /* ================= RESPONSIVE ================= */
+      @media (max-width: 768px) {
+        .navbar-content {
+          flex-direction: column;
+          gap: 1rem;
+          padding: 1rem 1.5rem;
+        }
+
+        .nav-links {
+          width: 100%;
+          justify-content: space-around;
+        }
+
+        .logo {
+          font-size: 1.75rem;
+        }
+
+        .feedback-container {
+          padding: 25px;
+          max-width: 90%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="navbar-content">
+        <div class="logo">F1 THINGS!</div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="Driver.html">Driver</a>
+          <a href="Teams.html">Teams</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="Feedback.html">Feedback</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="feedback-container">
+        <h1>Beri <span>Masukan</span> & Saran</h1>
+        <p class="subtitle">Bantu kami meningkatkan pengalaman Anda.</p>
+
+        <form id="feedbackForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap</label>
+            <input
+              type="text"
+              id="nama"
+              placeholder="Masukkan nama Anda (Opsional)"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="contoh@email.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="subjek">Subjek</label>
+            <input
+              type="text"
+              id="subjek"
+              placeholder="Contoh: Bug atau Saran Fitur"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="masukan">Masukan</label>
+            <textarea
+              id="masukan"
+              placeholder="Tulis masukan detail Anda di sini..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Kirim Masukan</button>
+        </form>
+
+        <div id="notification-box">
+          <p>
+            <strong>Sukses!</strong> Terima kasih atas masukannya. Kami akan
+            segera meninjau saran Anda.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      function handleSubmit(e) {
+        e.preventDefault();
+
+        // Ambil data formulir
+        const nama = document.getElementById("nama").value;
+        const email = document.getElementById("email").value;
+        const subjek = document.getElementById("subjek").value;
+        const masukan = document.getElementById("masukan").value;
+
+        // Log data ke konsol (Simulasi pengiriman data)
+        console.log("--- DATA FORMULIR MASUKAN DITERIMA ---");
+        console.log(`Nama: ${nama || "Tidak Diisi"}`);
+        console.log(`Email: ${email}`);
+        console.log(`Subjek: ${subjek}`);
+        console.log(`Masukan: ${masukan}`);
+        console.log("--------------------------------------");
+
+        // Tampilkan pesan sukses
+        document.getElementById("feedbackForm").style.display = "none";
+        document.getElementById("notification-box").classList.add("show");
+      }
+    </script>
+  </body>
+</html>

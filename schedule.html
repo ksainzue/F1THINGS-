@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F1 THINGS!</title>
+
+    <style>
+      :root {
+        --f1-red: #d50000;
+        --f1-text-light: #ffffff;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+      }
+
+      .navbar {
+        background-color: var(--f1-red);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .navbar-content {
+        display: flex;
+        /* Diubah dari space-between ke flex-start agar Logo dan Links berdekatan */
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+        gap: 2.5rem; /* Jarak antara logo dan menu navigasi */
+        padding: 1rem;
+      }
+
+      .logo {
+        font-size: 2.25rem;
+        font-weight: 900;
+        letter-spacing: -0.025em;
+        color: var(--f1-text-light);
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-links a {
+        color: var(--f1-text-light);
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.375rem;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: background-color 0.2s;
+      }
+
+      .nav-links a:hover {
+        background-color: #c40000;
+      }
+
+      .main-content {
+        padding: 1rem;
+      }
+
+      .main-title {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: #1f2937; /* gray-800 */
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 4px solid #dc2626; /* red-600 border */
+        display: inline-block;
+      }
+
+      .description {
+        color: #4b5563; /* gray-600 */
+        margin-bottom: 2rem;
+      }
+
+      /* Schedule Table (Using CSS Grid) */
+      .schedule-card {
+        background-color: white;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        border-radius: 0.75rem;
+        overflow: hidden;
+      }
+
+      .table-header {
+        display: grid;
+        grid-template-columns: 0.5fr 1.5fr 3fr 2fr;
+        font-weight: 700;
+        color: white;
+        background-color: #b91c1c; /* red-700 */
+        padding: 0.75rem 1rem;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+      }
+
+      .table-row {
+        display: grid;
+        grid-template-columns: 0.5fr 1.5fr 3fr 2fr;
+        border-bottom: 1px solid #e5e7eb; /* gray-200 */
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+        transition: background-color 0.2s;
+      }
+
+      .table-row:last-child {
+        border-bottom: none;
+      }
+
+      .table-row:hover {
+        background-color: #fee2e2; /* red-100 */
+      }
+
+      .row-item-center {
+        text-align: center;
+        font-weight: 500;
+      }
+
+      .grand-prix-name {
+        font-weight: 600;
+        color: #dc2626; /* red-600 */
+      }
+
+      .location {
+        color: #6b7280; /* gray-500 */
+      }
+
+      /* Responsiveness (Mobile) */
+      @media (min-width: 768px) {
+        .container {
+          padding: 2rem;
+        }
+        .table-header,
+        .table-row {
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .table-header,
+        .table-row {
+          /* Change grid to hide Circuit Location column */
+          grid-template-columns: 0.5fr 1fr 2fr;
+          font-size: 0.875rem;
+        }
+        .hide-on-mobile {
+          display: none;
+        }
+        .header-nav a {
+          margin: 0 0.25rem;
+        }
+      }
+      .footer {
+        background-color: var(--f1-dark);
+        color: rgba(255, 255, 255, 0.8); /* white/80 */
+        padding: 1.5rem 0;
+        margin-top: 3rem; /* mt-12 */
+        font-size: 0.875rem; /* text-sm */
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="navbar-content">
+          <div class="logo">F1 THINGS!</div>
+
+          <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="Driver.html">Driver</a>
+            <a href="Teams.html">Teams</a>
+            <a href="schedule.html">Schedule</a>
+            <a href="Feedback.html">Feedback</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="container main-content">
+      <h2 class="main-title">Schedule</h2>
+      <p class="description">
+        24 Grand Prix races to celebrate the 75th anniversary of the Formula 1
+        World Championship.
+      </p>
+
+      <!-- Schedule Table -->
+      <div class="schedule-card">
+        <!-- Table Header -->
+        <div class="table-header">
+          <div class="row-item-center">Round</div>
+          <div>Date</div>
+          <div>Grand Prix</div>
+          <div class="hide-on-mobile">Circuit Location</div>
+        </div>
+
+        <!-- Data Rows -->
+        <div id="schedule-body">
+          <!-- F1 2025 Data -->
+
+          <!-- Round 1 -->
+          <div class="table-row">
+            <div class="row-item-center">1</div>
+            <div>14–16 March</div>
+            <div class="grand-prix-name">Australian Grand Prix</div>
+            <div class="location hide-on-mobile">Melbourne</div>
+          </div>
+          <!-- Round 2 -->
+          <div class="table-row">
+            <div class="row-item-center">2</div>
+            <div>21–23 March</div>
+            <div class="grand-prix-name">Chinese Grand Prix</div>
+            <div class="location hide-on-mobile">Shanghai</div>
+          </div>
+          <!-- Round 3 -->
+          <div class="table-row">
+            <div class="row-item-center">3</div>
+            <div>4–6 April</div>
+            <div class="grand-prix-name">Japanese Grand Prix</div>
+            <div class="location hide-on-mobile">Suzuka</div>
+          </div>
+          <!-- Round 4 -->
+          <div class="table-row">
+            <div class="row-item-center">4</div>
+            <div>18–20 April</div>
+            <div class="grand-prix-name">Bahrain Grand Prix</div>
+            <div class="location hide-on-mobile">Sakhir</div>
+          </div>
+          <!-- Round 5 -->
+          <div class="table-row">
+            <div class="row-item-center">5</div>
+            <div>25–27 April</div>
+            <div class="grand-prix-name">Saudi Arabian Grand Prix</div>
+            <div class="location hide-on-mobile">Jeddah</div>
+          </div>
+          <!-- Round 6 -->
+          <div class="table-row">
+            <div class="row-item-center">6</div>
+            <div>9–11 May</div>
+            <div class="grand-prix-name">Miami Grand Prix</div>
+            <div class="location hide-on-mobile">Miami</div>
+          </div>
+          <!-- Round 7 -->
+          <div class="table-row">
+            <div class="row-item-center">7</div>
+            <div>16–18 May</div>
+            <div class="grand-prix-name">Emilia Romagna Grand Prix</div>
+            <div class="location hide-on-mobile">Imola</div>
+          </div>
+          <!-- Round 8 -->
+          <div class="table-row">
+            <div class="row-item-center">8</div>
+            <div>23–25 May</div>
+            <div class="grand-prix-name">Monaco Grand Prix</div>
+            <div class="location hide-on-mobile">Monaco</div>
+          </div>
+          <!-- Round 9 -->
+          <div class="table-row">
+            <div class="row-item-center">9</div>
+            <div>6–8 June</div>
+            <div class="grand-prix-name">Spanish Grand Prix</div>
+            <div class="location hide-on-mobile">Barcelona</div>
+          </div>
+          <!-- Round 10 -->
+          <div class="table-row">
+            <div class="row-item-center">10</div>
+            <div>13–15 June</div>
+            <div class="grand-prix-name">Canadian Grand Prix</div>
+            <div class="location hide-on-mobile">Montreal</div>
+          </div>
+          <!-- Round 11 -->
+          <div class="table-row">
+            <div class="row-item-center">11</div>
+            <div>27–29 June</div>
+            <div class="grand-prix-name">Austrian Grand Prix</div>
+            <div class="location hide-on-mobile">Spielberg</div>
+          </div>
+          <!-- Round 12 -->
+          <div class="table-row">
+            <div class="row-item-center">12</div>
+            <div>4–6 July</div>
+            <div class="grand-prix-name">British Grand Prix</div>
+            <div class="location hide-on-mobile">Silverstone</div>
+          </div>
+          <!-- Round 13 -->
+          <div class="table-row">
+            <div class="row-item-center">13</div>
+            <div>25–27 July</div>
+            <div class="grand-prix-name">Belgian Grand Prix</div>
+            <div class="location hide-on-mobile">Spa-Francorchamps</div>
+          </div>
+          <!-- Round 14 -->
+          <div class="table-row">
+            <div class="row-item-center">14</div>
+            <div>1–3 August</div>
+            <div class="grand-prix-name">Hungarian Grand Prix</div>
+            <div class="location hide-on-mobile">Budapest</div>
+          </div>
+          <!-- Round 15 -->
+          <div class="table-row">
+            <div class="row-item-center">15</div>
+            <div>29–31 August</div>
+            <div class="grand-prix-name">Dutch Grand Prix</div>
+            <div class="location hide-on-mobile">Zandvoort</div>
+          </div>
+          <!-- Round 16 -->
+          <div class="table-row">
+            <div class="row-item-center">16</div>
+            <div>5–7 September</div>
+            <div class="grand-prix-name">Italian Grand Prix</div>
+            <div class="location hide-on-mobile">Monza</div>
+          </div>
+          <!-- Round 17 -->
+          <div class="table-row">
+            <div class="row-item-center">17</div>
+            <div>19–21 September</div>
+            <div class="grand-prix-name">Azerbaijan Grand Prix</div>
+            <div class="location hide-on-mobile">Baku</div>
+          </div>
+          <!-- Round 18 -->
+          <div class="table-row">
+            <div class="row-item-center">18</div>
+            <div>26–28 September</div>
+            <div class="grand-prix-name">Singapore Grand Prix</div>
+            <div class="location hide-on-mobile">Singapore</div>
+          </div>
+          <!-- Round 19 -->
+          <div class="table-row">
+            <div class="row-item-center">19</div>
+            <div>17–19 October</div>
+            <div class="grand-prix-name">United States Grand Prix</div>
+            <div class="location hide-on-mobile">Austin</div>
+          </div>
+          <!-- Round 20 -->
+          <div class="table-row">
+            <div class="row-item-center">20</div>
+            <div>24–26 October</div>
+            <div class="grand-prix-name">Mexico City Grand Prix</div>
+            <div class="location hide-on-mobile">Mexico City</div>
+          </div>
+          <!-- Round 21 -->
+          <div class="table-row">
+            <div class="row-item-center">21</div>
+            <div>31 Oct – 2 Nov</div>
+            <div class="grand-prix-name">São Paulo Grand Prix</div>
+            <div class="location hide-on-mobile">São Paulo</div>
+          </div>
+          <!-- Round 22 -->
+          <div class="table-row">
+            <div class="row-item-center">22</div>
+            <div>22–24 November</div>
+            <div class="grand-prix-name">Las Vegas Grand Prix</div>
+            <div class="location hide-on-mobile">Las Vegas</div>
+          </div>
+          <!-- Round 23 -->
+          <div class="table-row">
+            <div class="row-item-center">23</div>
+            <div>30 Nov – 1 Dec</div>
+            <div class="grand-prix-name">Qatar Grand Prix</div>
+            <div class="location hide-on-mobile">Lusail</div>
+          </div>
+          <!-- Round 24 -->
+          <div class="table-row">
+            <div class="row-item-center">24</div>
+            <div>5–7 December</div>
+            <div class="grand-prix-name">Abu Dhabi Grand Prix</div>
+            <div class="location hide-on-mobile">Yas Marina</div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">&copy; 2025 F1 THINGS! | All rights reserved.</div>
+    </footer>
+    <script></script>
+  </body>
+</html>
